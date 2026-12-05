@@ -21,7 +21,7 @@ export default function Home() {
             sizes="(min-width: 640px) 240px, 96px"
             loading="eager"
             fetchPriority="high"
-            className="h-24 w-24 rounded-full border border-border object-cover sm:h-60 sm:w-60"
+            className="h-24 w-24 shrink-0 rounded-full border border-border object-cover sm:h-60 sm:w-60"
           />
 
           <div>
