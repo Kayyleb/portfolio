@@ -90,13 +90,15 @@ type props = {
                   )}
                 </div>
 
+                {experience.bullets.length > 0 && (
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-muted marker:text-border">
                   {experience.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
+                )}
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className={`${experience.bullets.length > 0 ? "mt-4" : "mt-3"} flex flex-wrap gap-1.5`}>
                   {tags.map((tag) => (
                     <span
                       key={tag}

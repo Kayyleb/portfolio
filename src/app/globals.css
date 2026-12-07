@@ -24,12 +24,14 @@ body {
 }
 /* Spider lily intro: hide the page while the flowers play, then fade it in as they dissolve */
 body > header,
-body > main {
+body > main,
+body > footer {
   transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 body > main { transition-delay: 0.15s; }
 html.lily-intro-active:not(.lily-reveal) body > header,
-html.lily-intro-active:not(.lily-reveal) body > main {
+html.lily-intro-active:not(.lily-reveal) body > main,
+html.lily-intro-active:not(.lily-reveal) body > footer {
   opacity: 0;
   transform: translateY(14px);
 }

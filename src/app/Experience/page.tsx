@@ -18,9 +18,9 @@ export default function ExperiencePage() {
   return (
     <div className="mt-20">
 
-        <p className="text-2xl font-semibold tracking-tight text-forest text-center sm:text-3xl">
-            EXPERIENCE
-        </p>
+        <h1 className="text-center text-3xl font-bold tracking-tight text-forest sm:text-4xl">
+            Experience
+        </h1>
 
         <div className="mt-5 flex justify-center">
             <div className="inline-flex rounded-xl border border-border bg-surface p-1">
