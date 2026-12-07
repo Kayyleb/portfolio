@@ -10,9 +10,9 @@ export default function Home() {
   const featuredProjects = projects.filter((project) => project.featured);
 
   return (
-    <div className="min-h-screen bg-bg px-6 py-20 text-ink sm:px-12 sm:py-28">
+    <div className="min-h-screen bg-bg px-1 py-8 text-ink sm:px-12 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-5 sm:gap-8">
           <Image
             src="/profile2.jpg"
             alt="Kayleb Cook"
@@ -25,15 +25,15 @@ export default function Home() {
           />
 
           <div>
-            <h1 className="text-5xl font-bold tracking-tight">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               Kayleb Cook
             </h1>
 
-            <p className="mt-1 text-2xl font-semibold tracking-tight text-forest">
+            <p className="mt-1 text-lg font-semibold leading-snug tracking-tight text-forest sm:text-2xl">
               Software Engineering Student
             </p>
 
-            <p className="text-md font-semibold tracking-tight text-forest">
+            <p className="text-sm font-semibold tracking-tight text-forest sm:text-base">
               Klamath Falls, Oregon
             </p>
 
