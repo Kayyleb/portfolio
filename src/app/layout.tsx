@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import NavLinks from "./components/NavLinks";
 import "./globals.css";
 
+const description =
+  "Kayleb Cook, software engineer at Harmonee AI and software engineering student at Oregon Tech. Projects include a time clock app used daily by a 12 person team, a multiplayer game on Steam, and a browser pool game.";
+
 export const metadata: Metadata = {
-  title: "Kayleb Cook",
-  description: "Software Engineer Portfolio",
+  title: { default: "Kayleb Cook | Software Engineer", template: "%s | Kayleb Cook" },
+  description,
+  openGraph: { title: "Kayleb Cook | Software Engineer", description, type: "website" },
+  twitter: { card: "summary_large_image", title: "Kayleb Cook | Software Engineer", description },
 };
 
 export default function RootLayout({
@@ -23,17 +28,28 @@ export default function RootLayout({
 
         {/* Navigation Header */}
         <header className="bg-bg p-5">
-          <nav className="flex gap-[15px]">
-            <Link href="/">Home</Link>
-            <Link href="/Projects">Projects</Link>
-            <Link href="/Experience">Experience</Link>
-          </nav>
+          <NavLinks />
         </header>
 
         {/* Dynamic Page Content */}
         <main className="p-5">
           {children}
         </main>
+
+        <footer className="mt-12 border-t border-border px-5 py-10 text-center">
+          <p className="text-lg font-semibold tracking-tight text-forest">Want to work together?</p>
+          <p className="mt-1 text-muted">
+            Email me at{" "}
+            <a href="mailto:KaylebJulianCook@gmail.com" className="font-medium text-forest underline underline-offset-4 hover:text-ink">
+              KaylebJulianCook@gmail.com
+            </a>{" "}
+            or find me on{" "}
+            <a href="https://www.linkedin.com/in/kaylebcook/" target="_blank" rel="noopener noreferrer" className="font-medium text-forest underline underline-offset-4 hover:text-ink">
+              LinkedIn
+            </a>
+            .
+          </p>
+        </footer>
       </body>
     </html>
   );

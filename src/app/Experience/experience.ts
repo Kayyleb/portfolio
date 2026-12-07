@@ -33,10 +33,7 @@
       logo: "/harmonee.png",
       startDate: "Aug 2026",
       endDate: "Oct 2026",
-      bullets: [
-        "Built a centralized communication dashboard with Python, Flask, and SQLAlchemy that unifies the county's phone and email agents into one interface, cutting out constant switching between tools.",
-        "Develop internal tooling and AI systems at Harmonee using Python, Rust, and Claude plugins, focused on automating workflows and boosting team productivity.",
-      ],
+      bullets: [], // same work as the full-time role above; shown as a promotion
       languages: ["Rust", "Python", "TypeScript", "Next.js", "Flask", "SQL"],
       technical: true,
     },
