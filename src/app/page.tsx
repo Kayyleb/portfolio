@@ -6,9 +6,9 @@ import { experiences } from "./Experience/experience";
 
 const SKILL_GROUPS = [
   { label: "Languages", skills: ["Python", "TypeScript", "JavaScript", "C#", "C++", "Rust", "SQL"] },
-  { label: "Frameworks", skills: ["React", "Next.js", "React Native", "Flask", "Tailwind CSS", "Unity"] },
+  { label: "Frameworks", skills: ["React", "Next.js", "Node.js", "React Native", "Flask", "Tailwind CSS", "Unity"] },
   { label: "Data", skills: ["PostgreSQL", "Supabase", "SQLite", "MSSQL", "BigQuery"] },
-  { label: "Tools", skills: ["Git", "Vercel", "Blender"] },
+  { label: "Tools", skills: ["Git", "Docker", "GitLab CI", "MCP", "Vercel", "Blender"] },
 ];
 
 export default function Home() {
@@ -103,8 +103,9 @@ export default function Home() {
         </div>
 
         <p className="mt-10 max-w-3xl text-lg leading-relaxed text-muted sm:mt-12">
-          I&apos;m a software engineer at Harmonee AI and a software engineering student at Oregon Tech. I like
-          backend work most: databases, APIs, and the tools that keep a team moving. I also like shipping things
+          I&apos;m a software engineer at Harmonee AI and a software engineering student at Oregon Tech. At
+          Harmonee I ship staff dashboards for a local government client and build AI developer tools: an MCP
+          server, Claude Code plugins, and Rust desktop apps. I like backend work most, and I like shipping things
           people actually use, from a time clock a 12 person janitorial team relies on every day to a
           multiplayer game on Steam.
         </p>
