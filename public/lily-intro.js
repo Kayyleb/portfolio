@@ -101,7 +101,8 @@ html.lily-intro-active{overflow:hidden}
 
   function build() {
     const { W, H, U } = S;
-    const n = Math.max(5, Math.min(13, Math.round(W / 115)));
+    const tall = H > W * 1.2; // phones in portrait: more, varied lilies so the sky isn't empty
+    const n = Math.max(5, Math.min(13, Math.round(W / (tall ? 58 : 115))));
     const flowers = [];
     for (let i = 0; i < n; i++) {
       const d = rand(0.55, 1), k = (1 - d) * 0.85;
@@ -110,7 +111,7 @@ html.lily-intro-active{overflow:hidden}
         d, ph: rand(0, TAU),
         x: W * (i + 0.5) / n + rand(-0.3, 0.3) * W / n,
         gy: H + 6,
-        h: H * rand(0.38, 0.6) * (0.7 + 0.35 * d),
+        h: H * (tall ? rand(0.36, 0.74) : rand(0.38, 0.6)) * (0.7 + 0.35 * d),
         lean: rand(-1, 1) * 24 * U,
         start: rand(0.25, 1.6), grow: rand(1.4, 1.9), bloom: rand(1.5, 2.0),
         petal: rgb(mix(base, NIGHT, k)),
