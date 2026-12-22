@@ -38,14 +38,30 @@ html.lily-intro-active:not(.lily-reveal) body > footer {
 
 /* Experience constellation */
 @keyframes star-twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.9; } }
-@keyframes constellation-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes constellation-spin { to { transform: rotate(360deg); } }
 @keyframes constellation-panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes c-draw { from { clip-path: inset(100% -16px -16px -16px); } to { clip-path: inset(-16px); } }
+@keyframes c-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes c-node-light {
+  0% { opacity: 0.15; transform: scale(0.7); filter: brightness(0.5); }
+  55% { opacity: 1; transform: scale(1.14); filter: brightness(1.35) drop-shadow(0 0 16px rgba(243, 217, 154, 0.95)); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes c-burst { 0% { opacity: 0.9; transform: scale(0.8); } 100% { opacity: 0; transform: scale(2.3); } }
 .constellation .star-twinkle { opacity: 0.5; animation: star-twinkle 4s ease-in-out infinite; }
-.constellation .constellation-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: constellation-draw 0.9s ease-out forwards; }
 .constellation .constellation-spin { transform-origin: center; animation: constellation-spin 24s linear infinite; }
 .constellation .constellation-panel { animation: constellation-panel-in 0.45s ease-out; }
+/* opening sequence: each piece waits (paused, in its start state) until the map is on screen */
+.constellation .c-anim { animation-play-state: paused; animation-fill-mode: both; }
+.constellation.is-playing .c-anim { animation-play-state: running; }
+.constellation.intro-skip .c-anim { animation-delay: 0s !important; animation-duration: 0.01s !important; }
+.constellation .c-line { animation-name: c-draw; animation-timing-function: ease-in-out; }
+.constellation .c-line svg { filter: drop-shadow(0 0 5px rgba(243, 217, 154, 0.9)); }
+.constellation .c-fade { animation-name: c-fade; animation-duration: 0.6s; }
+.constellation .c-node-light { animation-name: c-node-light; animation-duration: 0.75s; animation-timing-function: ease-out; }
+.constellation .c-burst { opacity: 0; animation-name: c-burst; animation-duration: 0.9s; animation-timing-function: ease-out; }
+.constellation .c-panel-intro { animation-name: constellation-panel-in; animation-duration: 0.6s; animation-timing-function: ease-out; }
 @media (prefers-reduced-motion: reduce) {
-  .constellation .star-twinkle, .constellation .constellation-spin, .constellation .constellation-panel { animation: none; }
-  .constellation .constellation-line { animation: none; stroke-dashoffset: 0; }
+  .constellation .star-twinkle, .constellation .constellation-spin, .constellation .constellation-panel, .constellation .c-anim { animation: none !important; }
+  .constellation .c-burst { display: none; }
 }

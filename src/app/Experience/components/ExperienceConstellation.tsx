@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Experience } from "../experience";
 
 type props = {
@@ -37,22 +37,55 @@ function layout(n: number) {
   const nodes =
     n === 1
       ? [{ x: 50, y: 58 }]
-      : Array.from({ length: n }, (_, i) => ({ x: X_PATTERN[i % X_PATTERN.length], y: 30 + (i / (n - 1)) * 56 }));
+      : Array.from({ length: n }, (_, i) => ({ x: X_PATTERN[i % X_PATTERN.length], y: 26 + (i / (n - 1)) * 54 }));
   // an unlit star for whatever comes next
-  const next = { x: n === 1 ? 74 : nodes[0].x > 50 ? 82 : 20, y: 11 };
+  const next = { x: n === 1 ? 74 : nodes[0].x > 50 ? 82 : 20, y: 9 };
   return { nodes, next };
 }
 
 export default function ExperienceConstellation({ experiences }: props) {
   const [selected, setSelected] = useState(0);
+  const [playing, setPlaying] = useState(false); // opening animation starts when the map scrolls into view
+  const [skipIntro, setSkipIntro] = useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
   const n = experiences.length;
+
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setPlaying(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPlaying(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Opening sequence: trace from the first job up to the newest, lighting each star as the line reaches it,
+  // then the unlit "next" star, then the details panel.
+  const STEP = 0.55;
+  const lightAt = (i: number) => 0.25 + (n - 1 - i) * STEP;
+  const nextAt = lightAt(0) + 0.35;
+  const panelAt = lightAt(0) + 0.6;
+  const choose = (i: number) => {
+    setSkipIntro(true);
+    setSelected(i);
+  };
   const { nodes, next } = layout(n);
   const active = experiences[selected];
   const tags = active.technical ? active.languages : active.skills;
   const numeral = (i: number) => ROMAN[n - 1 - i] ?? String(n - i);
 
   return (
-    <div className="constellation relative overflow-hidden rounded-3xl border border-[#d9c08c]/25 bg-[#0b1029] text-[#ece6d6] shadow-[0_20px_60px_-20px_rgba(11,16,41,0.6)]">
+    <div className={`constellation ${playing ? "is-playing" : ""} ${skipIntro ? "intro-skip" : ""} relative overflow-hidden rounded-3xl border border-[#d9c08c]/25 bg-[#0b1029] text-[#ece6d6] shadow-[0_20px_60px_-20px_rgba(11,16,41,0.6)]`}>
       {/* nebula + star field */}
       <div
         aria-hidden="true"
@@ -81,38 +114,45 @@ export default function ExperienceConstellation({ experiences }: props) {
 
       <div className="relative grid gap-2 p-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-6">
         {/* the map */}
-        <div className="relative h-[300px] sm:h-[420px] md:self-center">
+        <div ref={mapRef} className="relative h-[300px] sm:h-[420px] md:self-center">
           {/* faint compass circles behind the stars */}
           <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[92%] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d9c08c]/10" />
           <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[64%] max-w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#d9c08c]/10" />
 
           <svg aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <defs>
-              <filter id="constellation-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="1.2" />
-              </filter>
-            </defs>
             <line
+              className="c-anim c-fade"
+              style={{ animationDelay: `${nextAt}s` }}
               x1={next.x} y1={next.y} x2={nodes[0].x} y2={nodes[0].y}
               stroke="#d9c08c" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 5"
               vectorEffect="non-scaling-stroke"
             />
-            {nodes.slice(0, -1).map((a, i) => {
-              const b = nodes[i + 1];
-              return (
-                <g key={i}>
-                  <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#f3d99a" strokeOpacity="0.5" strokeWidth="4" vectorEffect="non-scaling-stroke" filter="url(#constellation-glow)" />
-                  <line
-                    className="constellation-line"
-                    style={{ animationDelay: `${0.2 + i * 0.35}s` }}
-                    pathLength={1}
-                    x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                    stroke="#f3e2b8" strokeWidth="1.25" vectorEffect="non-scaling-stroke"
-                  />
-                </g>
-              );
-            })}
           </svg>
+
+          {/* one box per line, wiped open from the older star (bottom) to the newer one (top) */}
+          {nodes.slice(0, -1).map((a, i) => {
+            const b = nodes[i + 1];
+            const rising = a.x > b.x;
+            return (
+              <div
+                key={i}
+                aria-hidden="true"
+                className="c-anim c-line pointer-events-none absolute"
+                style={{
+                  left: `${Math.min(a.x, b.x)}%`,
+                  top: `${a.y}%`,
+                  width: `${Math.abs(a.x - b.x)}%`,
+                  height: `${b.y - a.y}%`,
+                  animationDelay: `${lightAt(i + 1) + 0.1}s`,
+                  animationDuration: `${STEP - 0.1}s`,
+                }}
+              >
+                <svg className="h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <line x1={rising ? 0 : 100} y1={100} x2={rising ? 100 : 0} y2={0} stroke="#f3e2b8" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                </svg>
+              </div>
+            );
+          })}
 
           {/* unlit star: what's next */}
           <div
@@ -120,7 +160,9 @@ export default function ExperienceConstellation({ experiences }: props) {
             style={{ left: `${next.x}%`, top: `${next.y}%` }}
             title="Next chapter"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-dashed border-[#d9c08c]/35 text-sm text-[#d9c08c]/40">✦</span>
+            <span className="c-anim c-fade flex" style={{ animationDelay: `${nextAt}s` }}>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-dashed border-[#d9c08c]/35 text-sm text-[#d9c08c]/40">✦</span>
+            </span>
           </div>
 
           {experiences.map((experience, i) => {
@@ -129,13 +171,21 @@ export default function ExperienceConstellation({ experiences }: props) {
               <button
                 key={`${experience.company}-${experience.role}`}
                 type="button"
-                onClick={() => setSelected(i)}
+                onClick={() => choose(i)}
                 aria-pressed={isActive}
                 aria-label={`${experience.role} at ${experience.company}`}
-                className="group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center outline-none"
+                className="group absolute flex w-max -translate-x-1/2 -translate-y-1/2 flex-col items-center outline-none"
                 style={{ left: `${nodes[i].x}%`, top: `${nodes[i].y}%` }}
               >
-                <span className="relative flex h-14 w-14 items-center justify-center sm:h-16 sm:w-16">
+                <span
+                  className="c-anim c-node-light relative flex h-14 w-14 items-center justify-center sm:h-16 sm:w-16"
+                  style={{ animationDelay: `${lightAt(i)}s` }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="c-anim c-burst pointer-events-none absolute inset-0 rounded-full border-2 border-[#f3d99a]"
+                    style={{ animationDelay: `${lightAt(i)}s` }}
+                  />
                   {/* glow */}
                   <span
                     className={`absolute inset-[-10px] rounded-full transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`}
@@ -155,7 +205,7 @@ export default function ExperienceConstellation({ experiences }: props) {
                     <Image src={experience.logo} alt="" width={40} height={40} className="h-8 w-8 object-contain sm:h-9 sm:w-9" />
                   </span>
                 </span>
-                <span className={`relative mt-2 max-w-[9rem] rounded-md bg-[#0b1029]/80 px-1.5 py-0.5 text-center text-[11px] leading-tight font-medium tracking-wide transition-colors sm:text-xs ${isActive ? "text-[#f3e2b8]" : "text-[#ece6d6]/55 group-hover:text-[#ece6d6]/80"}`}>
+                <span style={{ animationDelay: `${lightAt(i) + 0.15}s` }} className={`c-anim c-fade absolute top-full left-1/2 mt-2 w-max max-w-[9rem] -translate-x-1/2 rounded-md bg-[#0b1029]/80 px-1.5 py-0.5 text-center text-[11px] leading-tight font-medium tracking-wide transition-colors sm:text-xs ${isActive ? "text-[#f3e2b8]" : "text-[#ece6d6]/55 group-hover:text-[#ece6d6]/80"}`}>
                   {experience.role}
                 </span>
               </button>
@@ -164,7 +214,11 @@ export default function ExperienceConstellation({ experiences }: props) {
         </div>
 
         {/* details for the selected star */}
-        <div key={selected} className="constellation-panel relative self-start md:self-center rounded-2xl border border-[#d9c08c]/25 bg-white/[0.04] p-5 backdrop-blur-sm sm:p-7">
+        <div
+          key={selected}
+          style={skipIntro ? undefined : { animationDelay: `${panelAt}s` }}
+          className={`${skipIntro ? "constellation-panel" : "c-anim c-panel-intro"} relative self-start md:self-center rounded-2xl border border-[#d9c08c]/25 bg-white/[0.04] p-5 backdrop-blur-sm sm:p-7`}
+        >
           <span aria-hidden="true" className="absolute top-2 left-3 text-xs text-[#d9c08c]/50">✦</span>
           <span aria-hidden="true" className="absolute right-3 bottom-2 text-xs text-[#d9c08c]/50">✦</span>
 
@@ -214,7 +268,7 @@ export default function ExperienceConstellation({ experiences }: props) {
             <div className="mt-6 flex items-center justify-between text-sm">
               <button
                 type="button"
-                onClick={() => setSelected((selected + 1) % n)}
+                onClick={() => choose((selected + 1) % n)}
                 className="text-[#ece6d6]/60 transition-colors hover:text-[#f3e2b8]"
               >
                 ← Earlier
@@ -224,7 +278,7 @@ export default function ExperienceConstellation({ experiences }: props) {
               </span>
               <button
                 type="button"
-                onClick={() => setSelected((selected - 1 + n) % n)}
+                onClick={() => choose((selected - 1 + n) % n)}
                 className="text-[#ece6d6]/60 transition-colors hover:text-[#f3e2b8]"
               >
                 Later →
