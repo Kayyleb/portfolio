@@ -6,7 +6,7 @@
  *   <script src="lily-intro.js"></script>
  *
  * Hooks for your own CSS/JS:
- *   html.lily-intro-active  while the intro covers the page (scroll is locked)
+ *   html.lily-intro-active  while the intro covers the page (scroll is locked until the dissolve starts)
  *   html.lily-reveal        added as the flowers start dissolving: animate your content in on this
  *   html.lily-done          after the intro is removed
  *   document 'lilyintro:done' event at the end
@@ -34,7 +34,7 @@
   // ---------- styles ----------
   const css = document.createElement('style');
   css.textContent = `
-html.lily-intro-active{overflow:hidden}
+html.lily-intro-active:not(.lily-unlocked){overflow:hidden}
 #lily-intro{position:fixed;inset:0;z-index:2147483000;background:#07060b;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #lily-intro.dissolving{background:transparent;pointer-events:none}
 #lily-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -51,7 +51,7 @@ html.lily-intro-active{overflow:hidden}
 
   function play() {
     if (S) finish();
-    html.classList.remove('lily-reveal', 'lily-done');
+    html.classList.remove('lily-reveal', 'lily-done', 'lily-unlocked');
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     let seen = false;
     try { seen = opts.once && sessionStorage.getItem('lily-intro-seen') === '1'; } catch {}
@@ -311,6 +311,11 @@ html.lily-intro-active{overflow:hidden}
     const s = S;
     s.dissolving = true; s.dT = t;
     s.root.classList.add('dissolving');
+    // Bring the scrollbar back now, while the page is still hidden, so nothing shifts when the intro ends.
+    // The overlay keeps its full width so the flowers don't squeeze when the scrollbar appears.
+    s.root.style.right = 'auto';
+    s.root.style.width = s.W + 'px';
+    html.classList.add('lily-unlocked');
     const { off, octx, DPR } = s;
     octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, off.width, off.height);
     octx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -422,7 +427,7 @@ html.lily-intro-active{overflow:hidden}
     removeEventListener('keydown', s.onKey);
     s.root.remove();
     S = null;
-    html.classList.remove('lily-intro-active');
+    html.classList.remove('lily-intro-active', 'lily-unlocked');
     html.classList.add('lily-reveal', 'lily-done');
     document.dispatchEvent(new Event('lilyintro:done'));
   }

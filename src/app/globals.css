@@ -22,6 +22,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+/* Hide the page scrollbar (scrolling still works) */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+
 /* Spider lily intro: hide the page while the flowers play, then fade it in as they dissolve */
 body > header,
 body > main,

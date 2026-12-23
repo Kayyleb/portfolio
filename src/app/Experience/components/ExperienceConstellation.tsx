@@ -65,8 +65,21 @@ export default function ExperienceConstellation({ experiences }: props) {
       },
       { threshold: 0.3 },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    // On a first visit the lily intro covers the page, so wait until it starts to clear
+    const html = document.documentElement;
+    const covered = () => html.classList.contains("lily-intro-active") && !html.classList.contains("lily-reveal");
+    const mo = new MutationObserver(() => {
+      if (!covered()) {
+        mo.disconnect();
+        io.observe(el);
+      }
+    });
+    if (covered()) mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    else io.observe(el);
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+    };
   }, []);
 
   // Opening sequence: trace from the first job up to the newest, lighting each star as the line reaches it,
