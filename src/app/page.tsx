@@ -1,7 +1,7 @@
 import Image from "next/image";
 import ProjectCard from "./Projects/components/ProjectCard";
 import { projects } from "./Projects/projects";
-import ExperienceConstellation from "./Experience/components/ExperienceConstellation";
+import ExperienceTimeline from "./Experience/components/ExperienceTimeline";
 import { experiences } from "./Experience/experience";
 
 const SKILL_GROUPS = [
@@ -140,7 +140,7 @@ export default function Home() {
           </h2>
 
           <div className="mt-6">
-            <ExperienceConstellation experiences={experiences.filter((experience) => experience.technical)} />
+            <ExperienceTimeline experiences={experiences.filter((experience) => experience.current)} />
           </div>
         </div>
 
