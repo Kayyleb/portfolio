@@ -5,11 +5,15 @@ import "./globals.css";
 const description =
   "Kayleb Cook, software engineer at Harmonee AI and software engineering student at Oregon Tech. Projects include a time clock app used daily by a 12 person team, a multiplayer game on Steam, and a browser pool game.";
 
+// Shown when the site is shared on LinkedIn, iMessage, Slack, etc.
+const previewImage = { url: "/og-image.png", width: 1200, height: 630, alt: "Kayleb Cook, Software Engineer" };
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kaylebcook.dev"),
   title: { default: "Kayleb Cook | Software Engineer", template: "%s | Kayleb Cook" },
   description,
-  openGraph: { title: "Kayleb Cook | Software Engineer", description, type: "website" },
-  twitter: { card: "summary_large_image", title: "Kayleb Cook | Software Engineer", description },
+  openGraph: { title: "Kayleb Cook | Software Engineer", description, type: "website", images: [previewImage] },
+  twitter: { card: "summary_large_image", title: "Kayleb Cook | Software Engineer", description, images: [previewImage] },
 };
 
 export default function RootLayout({

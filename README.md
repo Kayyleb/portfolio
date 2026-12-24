@@ -30,6 +30,6 @@ Then open http://localhost:3000.
 | Home page | `src/app/page.tsx` |
 | Billiards game | `src/games/billiards/` |
 | Intro animation | `public/lily-intro.js` |
-| Link preview image | `src/app/opengraph-image.tsx` |
+| Link preview image | `public/og-image.png` |
 
 To add a project, add an entry to `projects.ts` and drop its images in `public/`. Set `featured: true` to show it on the home page.
