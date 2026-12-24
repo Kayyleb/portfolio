@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kayleb Cook — Portfolio
 
-## Getting Started
+My personal portfolio: projects, experience, and a few things you can try right on the page.
 
-First, run the development server:
+**Highlights**
+- **Punch** — a time clock web app built for Basin Family Janitorial, used daily by their 12 person team, with a manager dashboard that exports hours to Gusto.
+- **Depths** — a co-op multiplayer cave-diving game on Steam, built in Unity.
+- **Web Billiards** — 8-ball pool with a custom physics engine and computer opponent, playable on the project page.
+- A spider lily intro animation (`public/lily-intro.js`) that grows, blooms, and dissolves into the site.
+
+## Built with
+
+Next.js (App Router), React, TypeScript, Tailwind CSS. Deployed on Vercel.
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| Projects (cards and detail pages) | `src/app/Projects/projects.ts` |
+| Work history | `src/app/Experience/experience.ts` |
+| Home page | `src/app/page.tsx` |
+| Billiards game | `src/games/billiards/` |
+| Intro animation | `public/lily-intro.js` |
+| Link preview image | `src/app/opengraph-image.tsx` |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To add a project, add an entry to `projects.ts` and drop its images in `public/`. Set `featured: true` to show it on the home page.

@@ -4,7 +4,12 @@ import { projects } from "./Projects/projects";
 import ExperienceTimeline from "./Experience/components/ExperienceTimeline";
 import { experiences } from "./Experience/experience";
 
-const SKILLS = ["Python", "C#", "C++", "JavaScript", "TypeScript", "SQL", "React", "React Native", "Supabase", "PostgreSQL", "SQLite", "MSSQL", "BigQuery", "Git", "Unity"];
+const SKILL_GROUPS = [
+  { label: "Languages", skills: ["Python", "TypeScript", "JavaScript", "C#", "C++", "Rust", "SQL"] },
+  { label: "Frameworks", skills: ["React", "Next.js", "Node.js", "React Native", "Flask", "Tailwind CSS", "Unity"] },
+  { label: "Data", skills: ["PostgreSQL", "Supabase", "SQLite", "MSSQL", "BigQuery"] },
+  { label: "Tools", skills: ["Git", "Docker", "GitLab CI", "MCP", "Vercel", "Blender"] },
+];
 
 export default function Home() {
   const featuredProjects = projects.filter((project) => project.featured);
@@ -30,11 +35,11 @@ export default function Home() {
             </h1>
 
             <p className="mt-1 text-lg font-semibold leading-snug tracking-tight text-forest sm:text-2xl">
-              Software Engineering Student
+              Software Engineer at Harmonee AI
             </p>
 
             <p className="text-sm font-semibold tracking-tight text-forest sm:text-base">
-              Klamath Falls, Oregon
+              Software Engineering student at Oregon Tech · Klamath Falls, Oregon
             </p>
 
             <div className="mt-4 flex items-center gap-5 text-accent">
@@ -97,26 +102,41 @@ export default function Home() {
           </div>
         </div>
 
+        <p className="mt-10 max-w-3xl text-lg leading-relaxed text-muted sm:mt-12">
+          I&apos;m a software engineer at Harmonee AI and a software engineering student at Oregon Tech. At
+          Harmonee I ship staff dashboards for a local government client and build AI developer tools: an MCP
+          server, Claude Code plugins, and Rust desktop apps. I like backend work most, and I like shipping things
+          people actually use, from a time clock a 12 person janitorial team relies on every day to a
+          multiplayer game on Steam.
+        </p>
+
         <div className="mt-16">
           <h2 className="text-2xl font-semibold tracking-tight text-forest">
-            Skills:
+            Skills
           </h2>
 
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            {SKILLS.map((skill) => (
-              <span
-                key={skill}
-                className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-forest"
-              >
-                {skill}
-              </span>
+          <dl className="mt-5 space-y-3">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.label} className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
+                <dt className="w-28 shrink-0 text-sm font-semibold text-muted">{group.label}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-forest"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
 
         <div className="mt-20">
           <h2 className="text-2xl font-semibold tracking-tight text-forest">
-            Experience:
+            Experience
           </h2>
 
           <div className="mt-6">
@@ -134,21 +154,6 @@ export default function Home() {
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
-        </div>
-
-        <div className="mt-20">
-          <h2 className="text-2xl font-semibold tracking-tight text-forest">
-            About Me:
-          </h2>
-
-          <p className="mt-3 leading-relaxed text-muted">
-            I am a software engineering student at Oregon Tech with a passion for learning and creating impactful projects. I have experience in various
-            programming languages and frameworks, and I am always open minded to exploring more technologies. I enjoy focusing on backend work, such as 
-            database management, API development, and functional programming, but I also have experience in frontend and game development, 
-            and I want to continue to expand my knowledge in those areas, as well as any other areas I could grow in. I am a team player and enjoy working and
-            collaborating with others to create unique and innovative software.
-            
-          </p>
         </div>
       </div>
     </div>

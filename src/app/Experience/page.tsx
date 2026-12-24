@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ExperienceTimeline from "./components/ExperienceTimeline";
+import ExperienceConstellation from "./components/ExperienceConstellation";
 import { experiences } from "./experience";
 
 const tabs = [
@@ -18,9 +18,9 @@ export default function ExperiencePage() {
   return (
     <div className="mt-20">
 
-        <p className="text-2xl font-semibold tracking-tight text-forest text-center sm:text-3xl">
-            EXPERIENCE
-        </p>
+        <h1 className="text-center text-3xl font-bold tracking-tight text-forest sm:text-4xl">
+            Experience
+        </h1>
 
         <div className="mt-5 flex justify-center">
             <div className="inline-flex rounded-xl border border-border bg-surface p-1">
@@ -40,9 +40,10 @@ export default function ExperiencePage() {
             </div>
         </div>
 
-        <div className="mx-auto mt-12 max-w-3xl">
+        <div className="mx-auto mt-10 max-w-5xl">
             {shownExperiences.length > 0 ? (
-                <ExperienceTimeline experiences={shownExperiences} />
+                // key resets the selected star when switching tabs
+                <ExperienceConstellation key={String(showTechnical)} experiences={shownExperiences} />
             ) : (
                 <p className="text-center text-muted">Nothing here yet.</p>
             )}
