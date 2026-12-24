@@ -1,30 +1,45 @@
+import Image from "next/image";
 import ProjectCard from "./Projects/components/ProjectCard";
 import { projects } from "./Projects/projects";
+import ExperienceTimeline from "./Experience/components/ExperienceTimeline";
+import { experiences } from "./Experience/experience";
+
+const SKILL_GROUPS = [
+  { label: "Languages", skills: ["Python", "TypeScript", "JavaScript", "C#", "C++", "Rust", "SQL"] },
+  { label: "Frameworks", skills: ["React", "Next.js", "Node.js", "React Native", "Flask", "Tailwind CSS", "Unity"] },
+  { label: "Data", skills: ["PostgreSQL", "Supabase", "SQLite", "MSSQL", "BigQuery"] },
+  { label: "Tools", skills: ["Git", "Docker", "GitLab CI", "MCP", "Vercel", "Blender"] },
+];
 
 export default function Home() {
   const featuredProjects = projects.filter((project) => project.featured);
 
   return (
-    <main className="min-h-screen bg-bg px-6 py-20 text-ink sm:px-12 sm:py-28">
+    <div className="min-h-screen bg-bg px-1 py-8 text-ink sm:px-12 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="flex items-center gap-8">
-          <img
+        <div className="flex items-center gap-5 sm:gap-8">
+          <Image
             src="/profile2.jpg"
             alt="Kayleb Cook"
-            className="h-24 w-24 rounded-full border border-border object-cover sm:h-60 sm:w-60"
+            width={240}
+            height={240}
+            sizes="(min-width: 640px) 240px, 96px"
+            loading="eager"
+            fetchPriority="high"
+            className="h-24 w-24 shrink-0 rounded-full border border-border object-cover sm:h-60 sm:w-60"
           />
 
           <div>
-            <h1 className="text-5xl font-bold tracking-tight">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               Kayleb Cook
             </h1>
 
-            <p className="mt-1 text-2xl font-semibold tracking-tight text-forest">
-              Software Engineering Student
+            <p className="mt-1 text-lg font-semibold leading-snug tracking-tight text-forest sm:text-2xl">
+              Software Engineer at Harmonee AI
             </p>
 
-            <p className="text-md font-semibold tracking-tight text-forest">
-              Klamath Falls, Oregon
+            <p className="text-sm font-semibold tracking-tight text-forest sm:text-base">
+              Software Engineering student at Oregon Tech · Klamath Falls, Oregon
             </p>
 
             <div className="mt-4 flex items-center gap-5 text-accent">
@@ -87,57 +102,60 @@ export default function Home() {
           </div>
         </div>
 
+        <p className="mt-10 max-w-3xl text-lg leading-relaxed text-muted sm:mt-12">
+          I&apos;m a software engineer at Harmonee AI and a software engineering student at Oregon Tech. At
+          Harmonee I ship staff dashboards for a local government client and build AI developer tools: an MCP
+          server, Claude Code plugins, and Rust desktop apps. I like backend work most, and I like shipping things
+          people actually use, from a time clock a 12 person janitorial team relies on every day to a
+          multiplayer game on Steam.
+        </p>
+
         <div className="mt-16">
           <h2 className="text-2xl font-semibold tracking-tight text-forest">
-            Skills:
+            Skills
           </h2>
 
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            {["Python", "C#", "C++", "JavaScript", "TypeScript", "SQL", "React", "React Native", "Firebase", "SQLite", "MSSQL", "BigQuery", "Git", "Unity"].map((skill) => (
-              <span
-                key={skill}
-                className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-forest"
-              >
-                {skill}
-              </span>
+          <dl className="mt-5 space-y-3">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.label} className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
+                <dt className="w-28 shrink-0 text-sm font-semibold text-muted">{group.label}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-forest"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </dd>
+              </div>
             ))}
+          </dl>
+        </div>
+
+        <div className="mt-20">
+          <h2 className="text-2xl font-semibold tracking-tight text-forest">
+            Experience
+          </h2>
+
+          <div className="mt-6">
+            <ExperienceTimeline experiences={experiences.filter((experience) => experience.current)} />
           </div>
         </div>
 
         <div className="mt-20">
-          <p className="text-2xl font-semibold tracking-tight text-forest">
+          <h2 className="text-2xl font-semibold tracking-tight text-forest">
             Featured Projects
-          </p>
+          </h2>
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
             {featuredProjects.map((project) => (
-              <ProjectCard
-                key={project.name}
-                name={project.name}
-                description={project.description}
-                skills={project.skills}
-                link={project.link}
-                image={project.image}
-              />
+              <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
         </div>
-
-        <div className="mt-20">
-          <h2 className="text-2xl font-semibold tracking-tight text-forest">
-            About Me:
-          </h2>
-
-          <p className="mt-3 leading-relaxed text-muted">
-            I am a software engineering student at Oregon Tech with a passion for learning and creating impactful projects. I have experience in various
-            programming languages and frameworks, and I am always open minded to exploring more technologies. I enjoy focusing on backend work, such as 
-            database management, API development, and functional programming, but I also have experience in frontend and game development, 
-            and I want to continue to expand my knowledge in those areas, as well as any other areas I could grow in. I am a team player and enjoy working and
-            collaborating with others to create unique and innovative software.
-            
-          </p>
-        </div>
       </div>
-    </main>
+    </div>
   );
 }
